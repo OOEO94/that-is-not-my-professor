@@ -7,7 +7,7 @@ screen = pygame.display.set_mode((1000,600))
 pygame.display.set_caption("My Game")
 
 # Load backgrounds
-background1 = pygame.image.load("background1.jpg")
+background1 = pygame.image.load("background1.jpeg")
 background1 = pygame.transform.scale(background1, (1000,600))
 
 background2 = pygame.image.load("background2.png")
@@ -18,8 +18,8 @@ button_start = pygame.Rect(350, 375, 300, 75)
 button_instructions = pygame.Rect(350, 475, 300, 75)
 button_return = pygame.Rect(850, 525, 100, 50)
 
-font = pygame.font.SysFont(None, 50)
-font_return = pygame.font.SysFont(None,30)
+font = pygame.font.Font(None, 50)
+font_return = pygame.font.F(None,30)
 
 # Start on page 1
 page = 1
@@ -70,7 +70,20 @@ while running:
     # PAGE 2
     elif page == 2:
 
-        screen.blit(background2, (0, 0))
+        # Temporary classroom background
+        screen.fill((210, 215, 200))
+
+        # Display classroom title
+        classroom_font = pygame.font.Font(None, 60)
+        classroom_text = classroom_font.render(
+            "CLASSROOM - DAY 1", True, (40, 40, 40)
+        )
+
+        text_rect = classroom_text.get_rect(
+            center=(500, 250)
+        )
+
+        screen.blit(classroom_text, text_rect)
         
     elif page == 3:
         screen.blit(background2, (0, 0))
