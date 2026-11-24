@@ -2,11 +2,12 @@ import pygame
 
 pygame.init()
 
-# Import the classroom drawing function
-from classroom import draw_classroom
-
 # Create the game window
 screen = pygame.display.set_mode((1000,600))
+
+# Import the classroom drawing function
+from classroom import draw_classroom, start_classroom
+
 # Set the game window title
 pygame.display.set_caption("That's Not My Professor!")
 
@@ -32,6 +33,9 @@ page = 1
 day = 1
 lives = 3
 
+# Control the game frame rate
+clock = pygame.time.Clock()
+
 running = True
 
 while running:
@@ -46,6 +50,8 @@ while running:
             if event.button == 1:
 
                 if page == 1 and button_start.collidepoint(event.pos):
+                    # Start the classroom entrance animation
+                    start_classroom()
                     page = 2
                     
                 elif page == 1 and button_instructions.collidepoint(event.pos):
@@ -93,5 +99,8 @@ while running:
         screen.blit(text_return, text_rect_return)
 
     pygame.display.update()
+
+    # Limit the game to 60 frames per second
+    clock.tick(60)  
 
 pygame.quit()
