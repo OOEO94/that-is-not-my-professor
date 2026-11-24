@@ -120,7 +120,7 @@ while running:
         status += "    Lives: " + str(lives)
         status += "    Points: " + str(points)
         status_text = font_return.render(status, True, (255, 255, 255))
-        pygame.drgamaw.rect(screen, (30, 30, 40), (10, 10, 325, 40))
+        pygame.draw.rect(screen, (30, 30, 40), (10, 10, 325, 40))
         screen.blit(status_text, (20, 20))
 
         if classroom.scene == "inspection":
