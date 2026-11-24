@@ -6,7 +6,9 @@ pygame.init()
 screen = pygame.display.set_mode((1000,600))
 
 # Import the classroom drawing function
-from classroom import draw_classroom, start_classroom
+import classroom
+from ending import draw_ending
+from game_logic import days_to_win, check_guess
 
 # Set the game window title
 pygame.display.set_caption("That's Not My Professor!")
@@ -32,6 +34,19 @@ page = 1
 # Game progress
 day = 1
 lives = 3
+points = 0
+
+# Test answers for days 1 to 5. True means the professor is real.
+practice_answers = [True, False, True, False, True]
+
+button_approve = pygame.Rect(320, 520, 160, 50)
+button_reject = pygame.Rect(520, 520, 160, 50)
+
+
+def draw_button(button, label):
+    pygame.draw.rect(screen, (148, 45, 24), button)
+    text = font_return.render(label, True, (255, 255, 255))
+    screen.blit(text, text.get_rect(center=button.center))
 
 # Control the game frame rate
 clock = pygame.time.Clock()
@@ -45,20 +60,36 @@ while running:
         if event.type == pygame.QUIT:
             running = False
 
-        # Detect mouse click
-        if event.type == pygame.MOUSEBUTTONDOWN:
-            if event.button == 1:
+        if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
+            if page in (1, 4, 5) and button_start.collidepoint(event.pos):
+                day = 1
+                lives = 3
+                points = 0
+                classroom.start_classroom()
+                page = 2
 
-                if page == 1 and button_start.collidepoint(event.pos):
-                    # Start the classroom entrance animation
-                    start_classroom()
-                    page = 2
-                    
-                elif page == 1 and button_instructions.collidepoint(event.pos):
-                    page = 3
-                    
-                elif page == 3 and button_return.collidepoint(event.pos):
-                    page = 1
+            elif page == 1 and button_instructions.collidepoint(event.pos):
+                page = 3
+
+            elif page in (3, 4, 5) and button_return.collidepoint(event.pos):
+                page = 1
+
+            elif page == 2 and classroom.scene == "inspection":
+                clicked_approve = button_approve.collidepoint(event.pos)
+                clicked_reject = button_reject.collidepoint(event.pos)
+
+                if clicked_approve or clicked_reject:
+                    teacher_is_real = practice_answers[day - 1]
+                    points, lives = check_guess(
+                        clicked_approve, teacher_is_real, points, lives
+                    )
+                    if lives == 0:
+                        page = 5
+                    elif day == days_to_win:
+                        page = 4
+                    else:
+                        day += 1
+                        classroom.start_classroom()
 
     # PAGE 1
     if page == 1:
@@ -83,9 +114,18 @@ while running:
 
     # PAGE 2
     elif page == 2:
-
         # Draw the classroom using the imported function
-        draw_classroom(screen, day, lives)
+        classroom.draw_classroom(screen, day, lives)
+        status = "Day " + str(day) + "/" + str(days_to_win)
+        status += "    Lives: " + str(lives)
+        status += "    Points: " + str(points)
+        status_text = font_return.render(status, True, (255, 255, 255))
+        pygame.drgamaw.rect(screen, (30, 30, 40), (10, 10, 325, 40))
+        screen.blit(status_text, (20, 20))
+
+        if classroom.scene == "inspection":
+            draw_button(button_approve, "APPROVE")
+            draw_button(button_reject, "REJECT")
         
     elif page == 3:
         screen.blit(background2, (0, 0))
@@ -98,9 +138,11 @@ while running:
 
         screen.blit(text_return, text_rect_return)
 
-    pygame.display.update()
-
+    elif page == 4 or page == 5:
+        draw_ending(screen, page == 4, points, font, font_return)
+        draw_button(button_start, "RESTART")
+        draw_button(button_return, "MENU")
     # Limit the game to 60 frames per second
     clock.tick(60)  
-
+    pygame.display.update()
 pygame.quit()
