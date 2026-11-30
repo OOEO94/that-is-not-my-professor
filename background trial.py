@@ -27,7 +27,7 @@ schedule = pygame.image.load("schedule.png")
 schedule = pygame.transform.scale(schedule, (800,500))
 
 
-Vitelli = pygame.image.load("vitelli.png")
+Vitelli = pygame.image.load("Vitelli.png")
 Vitelli = pygame.transform.scale(Vitelli, (400,550))
 
 Vitelli_big = pygame.image.load("Vitelli big change.png")
@@ -37,7 +37,7 @@ Vitelli_small = pygame.image.load("Vitelli small change.png")
 Vitelli_small = pygame.transform.scale(Vitelli_small, (400,550))
 
 
-Rose = pygame.image.load("cormier.png")
+Rose = pygame.image.load("Rose.png")
 Rose = pygame.transform.scale(Rose, (450,600))
 
 Rose_big = pygame.image.load("Rose big change.png")
@@ -47,7 +47,7 @@ Rose_small = pygame.image.load("Rose small change.png")
 Rose_small = pygame.transform.scale(Rose_small, (450,600))
 
 
-Pendar = pygame.image.load("pendar.png")
+Pendar = pygame.image.load("Pendar.png")
 Pendar = pygame.transform.scale(Pendar, (425,550))
 
 Pendar_big = pygame.image.load("Pendar_bigchange.png")
@@ -57,7 +57,7 @@ Pendar_small = pygame.image.load("Pendar_smallchange.png")
 Pendar_small = pygame.transform.scale(Pendar_small, (450,575))
 
 
-Mo = pygame.image.load("zim.png")
+Mo = pygame.image.load("Mo.png")
 Mo = pygame.transform.scale(Mo, (400,500))
 
 Mo_big = pygame.image.load("Mo_bigchange.png")
@@ -67,7 +67,7 @@ Mo_small = pygame.image.load("Mo_smallchange.png")
 Mo_small = pygame.transform.scale(Mo_small, (450,575))
 
 
-Kamkar = pygame.image.load("kamkar.png")
+Kamkar = pygame.image.load("Kamkar.png")
 Kamkar = pygame.transform.scale(Kamkar, (425,575))
 
 Kamkar_big = pygame.image.load("Kamkar_bigchange.png")
@@ -77,7 +77,7 @@ Kamkar_small = pygame.image.load("Kamkar_smallchange.png")
 Kamkar_small = pygame.transform.scale(Kamkar_small, (450,600))
 
 
-Ittisak = pygame.image.load("ittisak.png")
+Ittisak = pygame.image.load("Ittisak.png")
 Ittisak = pygame.transform.scale(Ittisak, (450,575))
 
 Ittisak_big = pygame.image.load("Ittisak big change.png")
@@ -87,7 +87,7 @@ Ittisak_small = pygame.image.load("Ittisak small change.png")
 Ittisak_small = pygame.transform.scale(Ittisak_small, (450,575))
 
 
-Hamilton = pygame.image.load("hamilton.png")
+Hamilton = pygame.image.load("Hamilton.png")
 Hamilton = pygame.transform.scale(Hamilton, (425,575))
 
 Hamilton_big = pygame.image.load("Hamilton_bigchange.png")
