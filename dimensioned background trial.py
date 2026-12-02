@@ -52,6 +52,8 @@ Pendar = pygame.transform.scale(Pendar, (425,550))
 
 Pendar_big = pygame.image.load("Pendar_bigchange.png")
 Pendar_big = pygame.transform.scale(Pendar_big, (400,600))
+jumpscare_image = pygame.transform.scale(Pendar_big, (625, 900))
+jumpscare_start = 0
 
 Pendar_small = pygame.image.load("Pendar_smallchange.png")
 Pendar_small = pygame.transform.scale(Pendar_small, (400,600))
@@ -430,7 +432,8 @@ while running:
                 
                         if lives <= 0:
                             won = False
-                            page = 8
+                            jumpscare_start = pygame.time.get_ticks()
+                            page = 9
                 
                         elif day == days_to_win and professor_number == 3:
                             won = True
@@ -659,6 +662,14 @@ while running:
         draw_ending(screen, won, points, font, font_return)
         draw_button(button_start, "RESTART")
         draw_button(button_return, "MENU")
+    elif page == 9:
+        screen.fill((35, 0, 0))
+        image_rect = jumpscare_image.get_rect(midtop=(screen.get_width() // 2, 0))
+        screen.blit(jumpscare_image, image_rect)
+
+        elapsed_time = pygame.time.get_ticks() - jumpscare_start
+        if elapsed_time >= 1000:
+            page = 8
         
 # Limit the game to 60 frames per second
     clock.tick(60)  
