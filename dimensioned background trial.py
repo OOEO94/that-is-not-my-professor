@@ -7,6 +7,20 @@ pygame.init()
 screen = pygame.display.set_mode((1000,600))
 pygame.display.set_caption("That's Not My Professor")
 
+pygame.mixer.init() #loading the sounds
+
+click_sound = pygame.mixer.Sound("sounds/click.wav")
+jumpscare_sound = pygame.mixer.Sound("sounds/jumpscare.wav")
+correct_sound = pygame.mixer.Sound("sounds/correct.mp3")
+incorrect_sound = pygame.mixer.Sound("sounds/incorrect.mp3")
+click_sound.set_volume(0.4)
+jumpscare_sound.set_volume(0.7)
+correct_sound.set_volume(0.5)
+incorrect_sound.set_volume(0.5)
+
+jumpscare_duration_ms = int(jumpscare_sound.get_length() * 1000)
+current_music = ""
+
 # Load backgrounds
 background1 = pygame.image.load("background1.jpeg")
 background1 = pygame.transform.scale(background1, (1000,600))
@@ -371,6 +385,9 @@ while running:
         # Detect mouse click
         if event.type == pygame.MOUSEBUTTONDOWN:
             if event.button == 1:
+                page_before_click = page
+                info_before_click = info
+                guess_submitted = False
 
                 # Main menu buttons
                 if page == 1 and button_start.collidepoint(event.pos):
@@ -422,16 +439,28 @@ while running:
                     clicked_reject = button_reject.collidepoint(event.pos)
                 
                     if clicked_approve or clicked_reject:
+                        guess_submitted = True
 
                         # Get answer for current professor
                         teacher_is_real = practice_answers[day - 1][professor_number]
                 
+                        previous_points = points
                         points, lives = check_guess(
                             clicked_approve, teacher_is_real, points, lives
                         )
+
+                        click_sound.stop()
+                        correct_sound.stop()
+                        incorrect_sound.stop()
+                        if points > previous_points:
+                            correct_sound.play()
+                        else:
+                            incorrect_sound.play()
                 
                         if lives <= 0:
                             won = False
+                            pygame.mixer.music.pause()
+                            jumpscare_sound.play()
                             jumpscare_start = pygame.time.get_ticks()
                             page = 9
                 
@@ -479,7 +508,10 @@ while running:
                     page = 2
                     start_classroom()
 
-
+                if not guess_submitted and page_before_click != 2 and page != 9:
+                    if page != page_before_click or info != info_before_click:
+                        click_sound.stop()
+                        click_sound.play()
     # MAIN MENU
     if page == 1:
 
@@ -668,8 +700,21 @@ while running:
         screen.blit(jumpscare_image, image_rect)
 
         elapsed_time = pygame.time.get_ticks() - jumpscare_start
-        if elapsed_time >= 1000:
+        if elapsed_time >= jumpscare_duration_ms:
+            jumpscare_sound.stop()
+            pygame.mixer.music.unpause()
             page = 8
+
+    if page in (1, 3):
+        next_music = "sounds/main.mp3"
+    else:
+        next_music = "sounds/game.mp3"
+
+    if next_music != current_music:
+        pygame.mixer.music.load(next_music)
+        pygame.mixer.music.set_volume(0.25)
+        pygame.mixer.music.play(-1)
+        current_music = next_music
         
 # Limit the game to 60 frames per second
     clock.tick(60)  
