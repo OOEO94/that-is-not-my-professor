@@ -21,6 +21,29 @@ incorrect_sound.set_volume(0.5)
 jumpscare_duration_ms = int(jumpscare_sound.get_length() * 1000)
 current_music = ""
 
+# Load the teacher entrance silhouette image
+teacher_animation_image = pygame.image.load(
+    "teachers_animation.png"
+).convert_alpha()
+
+teacher_animation_image = pygame.transform.scale(
+    teacher_animation_image, (140, 220)
+)
+
+ENTRANCE_DURATION = 2000
+FADE_DURATION = 700
+
+scene = "entrance"
+scene_start_time = 0
+
+silhouette_x = -140
+silhouette_y = 210
+
+def draw_silhouette(screen, x, y):
+    """Draw the teacher entrance placeholder image."""
+    
+    screen.blit(teacher_animation_image, (int(x), int(y)))
+
 # Load backgrounds
 background1 = pygame.image.load("background1.jpeg")
 background1 = pygame.transform.scale(background1, (1000,600))
@@ -221,9 +244,12 @@ left_button = pygame.Rect(50,275, 25, 50)
 button_approve = pygame.Rect(320, 520, 160, 50)
 button_reject = pygame.Rect(520, 520, 160, 50)
 
-font = pygame.font.SysFont(None, 50)
-font_return = pygame.font.SysFont(None,30)
-font_bginfo = pygame.font.SysFont(None, 27)
+
+# Use Pygame's default font for compatibility
+font = pygame.font.Font(None, 50)
+font_return = pygame.font.Font(None, 30)
+font_bginfo = pygame.font.Font(None, 27)
+
 title_font = pygame.font.Font(None, 60)
 info_font = pygame.font.Font(None, 36)
 
@@ -241,8 +267,8 @@ FADE_DURATION = 700
 scene = "entrance"
 scene_start_time = 0
 
-silhouette_x = -100
-silhouette_y = 250
+silhouette_x = -140
+silhouette_y = 210
 
 teacher_image = None
 
@@ -274,10 +300,9 @@ def start_classroom():
 
 
 def draw_silhouette(screen, x, y):
-    color = (75, 75, 75)
-
-    pygame.draw.circle(screen, color, (int(x + 40), y + 35), 30)
-    pygame.draw.rect(screen, color, (int(x + 10), y + 65, 60, 120))
+    """Draw the teacher entrance placeholder image."""
+    
+    screen.blit(teacher_animation_image, (int(x), int(y)))
 
 
 
@@ -291,8 +316,11 @@ def draw_classroom(screen, day, lives):
     # Scene 1: Teacher entrance
     if scene == "entrance":
 
+    # Draw the classroom background during the entrance animation
+        screen.blit(background2, (0, 0))
+
         progress = min(elapsed_time / ENTRANCE_DURATION, 1)
-        x = -100 + progress * 550
+        x = silhouette_x + progress * 550
 
         draw_silhouette(screen, x, silhouette_y)
 
@@ -303,7 +331,9 @@ def draw_classroom(screen, day, lives):
     # Scene 2: Fade to black
     elif scene == "fade":
 
-        draw_silhouette(screen, 450, silhouette_y)
+        # Keep the classroom background visible before fading
+        screen.blit(background2, (0, 0))
+        draw_silhouette(screen, 410, silhouette_y)
 
         overlay = pygame.Surface((WIDTH, HEIGHT))
         overlay.set_alpha(
