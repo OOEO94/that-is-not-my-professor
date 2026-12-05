@@ -39,11 +39,6 @@ scene_start_time = 0
 silhouette_x = -140
 silhouette_y = 210
 
-def draw_silhouette(screen, x, y):
-    """Draw the teacher entrance placeholder image."""
-    
-    screen.blit(teacher_animation_image, (int(x), int(y)))
-
 # Load backgrounds
 background1 = pygame.image.load("background1.jpeg")
 background1 = pygame.transform.scale(background1, (1000,600))
