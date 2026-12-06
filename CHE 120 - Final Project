@@ -421,6 +421,18 @@ while running:
                     lives = 3
                     points = 0
                     page = 2
+                    practice_professors.clear()
+                    practice_answers.clear()
+                    for day_list in days:
+                        random_professors = []
+                        answers = []
+                        for actual_prof in day_list:
+                            selected_prof = random.choice(teachers[actual_prof])
+                            random_professors.append(selected_prof)
+                            answers.append(selected_prof == actual_prof)
+                
+                        practice_professors.append(random_professors)
+                        practice_answers.append(answers)
                     start_classroom()
 
                 elif page == 1 and button_instructions.collidepoint(event.pos):
@@ -517,6 +529,17 @@ while running:
                     professor_number = 0
                     lives = 3
                     points = 0
+                    practice_professors.clear()
+                    practice_answers.clear()
+                    for day_list in days:
+                        random_professors = []
+                        answers = []
+                        for actual_prof in day_list:
+                            selected_prof = random.choice(teachers[actual_prof])
+                            random_professors.append(selected_prof)
+                            answers.append(selected_prof == actual_prof)
+                        practice_professors.append(random_professors)
+                        practice_answers.append(answers)
                     page = 2
                     start_classroom()
                     
@@ -530,6 +553,17 @@ while running:
                     professor_number = 0
                     lives = 3
                     points = 0
+                    practice_professors.clear()
+                    practice_answers.clear()
+                    for day_list in days:
+                        random_professors = []
+                        answers = []
+                        for actual_prof in day_list:
+                            selected_prof = random.choice(teachers[actual_prof])
+                            random_professors.append(selected_prof)
+                            answers.append(selected_prof == actual_prof)
+                        practice_professors.append(random_professors)
+                        practice_answers.append(answers)
                     page = 2
                     start_classroom()
 
