@@ -174,7 +174,7 @@ Teacher_kamkar = ("Kamkar", "Kamkar_big", "Kamkar_small")
 Teacher_ittisak = ("Ittisak", "Ittisak_big", "Ittisak_small") 
 Teacher_hamilton= ("Hamilton", "Hamilton_big", "Hamilton_small")
 
-Day_one = ("Mo", "Rose", "Pendar", "Mo")
+Day_one = ("Hamilton", "Rose", "Pendar", "Mo")
 Day_two = ("Vitelli", "Ittisak", "Kamkar", "Mo")
 Day_three = ("Pendar", "Rose", "Hamilton", "Rose")
 Day_four = ("Vitelli", "Ittisak", "Kamkar", "Mo")
