@@ -58,7 +58,7 @@ myp = pygame.transform.scale(myp, (800,500))
 schedule = pygame.image.load("schedule.png")
 schedule = pygame.transform.scale(schedule, (800,500))
 
-
+# Load Characters
 Vitelli = pygame.image.load("Vitelli.png")
 Vitelli = pygame.transform.scale(Vitelli, (400,550))
 
@@ -134,6 +134,7 @@ Hamilton_small = pygame.image.load("Hamilton_smallchange.png")
 Hamilton_small = pygame.transform.scale(Hamilton_small, (450,610))
 Hamilton_small= pygame.transform.rotate(Hamilton_small, -1.75)
 
+# The Dictionary of the Teachers
 professor_images = {
     "Vitelli": Vitelli,
     "Vitelli_big": Vitelli_big,
@@ -166,6 +167,7 @@ professor_images = {
 
 day = 1 
 
+# A list for each prof and their changed version
 Teacher_vitelli = ("Vitelli", "Vitelli_big", "Vitelli_small")
 Teacher_rose = ("Rose", "Rose_big", "Rose_small")
 Teacher_pendar = ("Pendar", "Pendar_big", "Pendar_small")
@@ -174,6 +176,7 @@ Teacher_kamkar = ("Kamkar", "Kamkar_big", "Kamkar_small")
 Teacher_ittisak = ("Ittisak", "Ittisak_big", "Ittisak_small") 
 Teacher_hamilton= ("Hamilton", "Hamilton_big", "Hamilton_small")
 
+# A list of the correct answers corresponding to the day
 Day_one = ("Hamilton", "Rose", "Pendar", "Mo")
 Day_two = ("Vitelli", "Ittisak", "Kamkar", "Mo")
 Day_three = ("Pendar", "Rose", "Hamilton", "Rose")
@@ -202,16 +205,17 @@ practice_answers = []
 
 for day_list in days:
 
+# Tuple for the answer and random professors picked
     random_professors = []
     answers = []
 
     for actual_prof in day_list:
+    
+        selected_prof = random.choice(teachers[actual_prof]) # Randomizer based on the teacher corresponding to the day
 
-        selected_prof = random.choice(teachers[actual_prof])
+        random_professors.append(selected_prof) # adding the prof to the tuple
 
-        random_professors.append(selected_prof)
-
-        if selected_prof == actual_prof:
+        if selected_prof == actual_prof: # Checkig if the professor is normal or not
             answers.append(True)
         else:
             answers.append(False)
@@ -275,7 +279,7 @@ points = 0
 won = False
 info = 1
 
-
+# Function to draw buttons to reduce repetition
 def draw_button(button, label):
     pygame.draw.rect(screen, (148, 45, 24), button)
     text = font_return.render(label, True, (255, 255, 255))
@@ -293,14 +297,12 @@ def start_classroom():
     scene = "entrance"
     scene_start_time = pygame.time.get_ticks()
 
-
+# Prof in game
 def draw_silhouette(screen, x, y):
     """Draw the teacher entrance placeholder image."""
-    
     screen.blit(teacher_animation_image, (int(x), int(y)))
 
-
-
+# Animation for classroom
 def draw_classroom(screen, day, lives):
 
     global scene, scene_start_time
@@ -368,6 +370,7 @@ def draw_classroom(screen, day, lives):
 
 days_to_win = 5
 
+# Point System
 def check_guess(approved, teacher_is_real, points, lives):
     if approved == teacher_is_real:
         points += 1
@@ -375,6 +378,7 @@ def check_guess(approved, teacher_is_real, points, lives):
         lives -= 1
     return points, lives
 
+# The final page that tells if won or not
 def draw_ending(screen, won, points, font, small_font):
     screen.fill((30, 30, 40))
 
@@ -435,9 +439,11 @@ while running:
                         practice_answers.append(answers)
                     start_classroom()
 
+                # Instruction page
                 elif page == 1 and button_instructions.collidepoint(event.pos):
                     page = 3
 
+                # Start game
                 elif page == 2:
                     page = 4
 
@@ -640,7 +646,8 @@ while running:
             y += 25
 
         screen.blit(text_return, text_rect_return)
-        
+
+    # Main Game Page
     elif page == 4:
         
         screen.blit(background3, (0, 0))
@@ -705,7 +712,7 @@ while running:
 
         screen.blit(text_return, text_rect_return)
 
-    # NEXT PAGE
+    # Report Page
     elif page == 6:
         # Keep original classroom background
         screen.blit(background3, (0, 0))
@@ -735,7 +742,8 @@ while running:
         text_rect_return = text_return.get_rect(center=button_return2.center)
 
         screen.blit(text_return, text_rect_return)
-        
+
+    # Setting Page
     elif page == 7:
         screen.blit(background3, (0, 0))
         screen.blit(Ittisak_big, (275, 0))
@@ -749,11 +757,14 @@ while running:
         text_rect_return = text_return.get_rect(center=button_return2.center)
 
         screen.blit(text_return, text_rect_return)
-        
+
+    # Ending Page
     elif page == 8: 
         draw_ending(screen, won, points, font, font_return)
         draw_button(button_start, "RESTART")
         draw_button(button_return, "MENU")
+
+    # Jumpscare Page
     elif page == 9:
         screen.fill((35, 0, 0))
         image_rect = jumpscare_image.get_rect(midtop=(screen.get_width() // 2, 0))
